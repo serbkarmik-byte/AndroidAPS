@@ -65,7 +65,7 @@ jobs:
     steps:
       - name: Decode Secrets Keystore Set and Oauth2 to Env
         env:
-          KEYSTORE_SET: ${{ secrets.KEYSTORE_SET }}
+          KEYSTORE_SET: ${{ secrets.KEYSTORE_SET || secrets.KEYSTONE_SET }}
           KEYSTORE_BASE64_FALLBACK: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD_FALLBACK: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS_FALLBACK: ${{ secrets.KEY_ALIAS }}
